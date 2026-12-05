@@ -493,3 +493,39 @@ CREATE TABLE `pickem_stats` (
   `updated_at` datetime NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `ss_events` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(150) NOT NULL,
+  `event_date` DATE NOT NULL,
+  `invite_code` VARCHAR(64) NOT NULL,
+  `registration_open` TINYINT(1) NOT NULL DEFAULT 1,
+  `status` ENUM('active', 'archived') NOT NULL DEFAULT 'active',
+  `draw_completed_at` DATETIME DEFAULT NULL,
+   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_event_invite_code` (`invite_code`),
+  KEY `idx_event_status` (`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `ss_participants` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `event_id` BIGINT UNSIGNED NOT NULL,
+  `name` VARCHAR(150) NOT NULL,
+  `email` VARCHAR(254) NOT NULL,
+  `wishlist` TEXT DEFAULT NULL,
+  `notes` TEXT DEFAULT NULL,
+  `is_active` TINYINT(1) NOT NULL DEFAULT 1,
+  `recipient_id` BIGINT UNSIGNED DEFAULT NULL,
+  `assignment_token` CHAR(32) DEFAULT NULL,
+  `email_sent_at` DATETIME DEFAULT NULL,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_assignment_token` (`assignment_token`),
+  UNIQUE KEY `uq_event_recipient` (`event_id`, `recipient_id`),
+  KEY `idx_participant_event` (`event_id`),
+  KEY `idx_participant_active` (`event_id`, `is_active`),
+  KEY `idx_participant_recipient` (`recipient_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
