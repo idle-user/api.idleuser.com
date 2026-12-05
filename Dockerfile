@@ -1,4 +1,4 @@
-FROM php:8.4.27-fpm
+FROM php:8.4.28-fpm
 
 ENV DEBIAN_FRONTEND="noninteractive"
 
