@@ -1,4 +1,3 @@
-version: "3.8"
 services:
 
   web:
@@ -19,9 +18,12 @@ services:
     build: .
     restart: unless-stopped
     environment:
-      docker: 1
-      TZ: ${TZ}'
+      TZ: ${TZ}
+      APP_ENV: ${APP_ENV}
+      APP_PATH: ${APP_PATH}
+      DOCKER: ${DOCKER}
       API_KEY: ${API_KEY}
+      MARIADB_HOST: ${MARIADB_HOST}
       MARIADB_DATABASE: ${MARIADB_DATABASE}
       MARIADB_USER: ${MARIADB_USER}
       MARIADB_PASSWORD: ${MARIADB_PASSWORD}
@@ -29,13 +31,12 @@ services:
       - .:/var/www/api
 
   db:
-    image: mariadb:latest
+    image: mariadb:11.8
     restart: unless-stopped
     ports:
     - 2306:3306
     environment:
-      TZ: America/Los_Angeles
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      TZ: ${TZ}
       API_KEY: ${API_KEY}
       MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
       MARIADB_DATABASE: ${MARIADB_DATABASE}
